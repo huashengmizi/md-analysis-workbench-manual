@@ -1,0 +1,77 @@
+window.VisualTheme = {
+  colors: {
+    rawAtoms: '#cbd5e1',
+    fcc: '#2563eb',
+    bcc: '#16a34a',
+    hcp: '#a855f7',
+    ico: '#d946ef',
+    unknown: '#94a3b8',
+    liquid: '#f97316',
+    surface: '#facc15',
+    vacancy: '#e11d48',
+    vacancySoft: '#fb7185',
+    interfaceA: '#14b8a6',
+    interfaceB: '#f97316',
+    bulkA: '#64748b',
+    bulkB: '#475569',
+    selection: '#fde047',
+    midpoint: '#ef4444',
+    layerFallback: '#94a3b8',
+    viewerBackground: '#050914',
+    viewerBoxLine: '#9fb1c7',
+    chartFallbackBg: '#f8fafc',
+    chartFallbackGrid: '#e2e8f0',
+    chartFallbackAxis: '#64748b',
+    chartFallbackText: '#1e293b'
+  },
+
+  phaseColors: {
+    FCC: '#2563eb',
+    BCC: '#16a34a',
+    HCP: '#a855f7',
+    ICO: '#d946ef',
+    OTH: '#94a3b8',
+    Liquid: '#f97316',
+    LS: '#14b8a6',
+    SL: '#f97316',
+    L: '#38bdf8',
+    S: '#94a3b8',
+    A_IF: '#14b8a6',
+    B_IF: '#f97316',
+    A_BULK: '#64748b',
+    B_BULK: '#475569',
+    OTHER: '#94a3b8',
+    MID: '#ef4444',
+    Matrix: '#64748b',
+    TAVS_SVA: '#fb7185',
+    TAVS_QVA: '#f43f5e',
+    TAVS_MVA: '#e11d48',
+    TAVS_DVA: '#be123c',
+    TAVS_TrVA: '#fb7185',
+    TAVS_TeVA: '#f43f5e',
+    TAVS_AVA: '#e11d48',
+    TAVS_JVA: '#be123c',
+    TAVS_VCA: '#9f1239',
+    TAVS_DL: '#f43f5e',
+    TAVS_GB: '#fb7185'
+  },
+
+  cageFilters: [
+    { phase: 'TAVS_SVA', type: 'SVA', label: 'SVA: 小空位聚集', color: '#fb7185' },
+    { phase: 'TAVS_QVA', type: 'QVA', label: 'QVA: 准空位笼', color: '#f43f5e' },
+    { phase: 'TAVS_MVA', type: 'MVA', label: 'MVA: 单空位笼', color: '#e11d48' },
+    { phase: 'TAVS_DVA', type: 'DVA', label: 'DVA: 双空位笼', color: '#be123c' },
+    { phase: 'TAVS_TrVA', type: 'TrVA', label: 'TrVA: 三空位笼', color: '#fb7185' },
+    { phase: 'TAVS_TeVA', type: 'TeVA', label: 'TeVA: 四空位笼', color: '#f43f5e' },
+    { phase: 'TAVS_AVA', type: 'AVA', label: 'AVA: 关联空位聚集体', color: '#e11d48' },
+    { phase: 'TAVS_JVA', type: 'JVA', label: 'JVA: 接合空位聚集体', color: '#be123c' },
+    { phase: 'TAVS_VCA', type: 'VCA', label: 'VCA: 复杂空位聚集体', color: '#9f1239' },
+    { phase: 'TAVS_DL', type: 'DL', label: 'DL: 疑似位错', color: '#f43f5e' },
+    { phase: 'TAVS_GB', type: 'GB', label: 'GB: 晶界缺陷', color: '#fb7185' },
+    { phase: 'Matrix', type: 'Matrix', label: '背景原子', color: '#64748b' }
+  ],
+
+  toHexNumber(color) {
+    return parseInt(String(color || '#ffffff').replace('#', ''), 16);
+  }
+};

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD Analysis Workbench 手册</title>
+  <link rel="stylesheet" href="css/manual.css">
+</head>
+<body>
+  <header class="manual-topbar">
+    <a class="manual-brand" href="#overview" aria-label="返回手册首页">
+      <span class="manual-brand-mark">MD</span>
+      <span>
+        <strong>MD Analysis Workbench Manual</strong>
+        <small>分子动力学后处理工作站手册</small>
+      </span>
+    </a>
+    <nav class="manual-topnav" aria-label="手册快捷导航">
+      <a href="#quick-start">快速开始</a>
+      <a href="#principles">功能原理</a>
+      <a href="#analysis">分析模块</a>
+      <a href="#viewer">3D 视图</a>
+      <a href="#reference">参考</a>
+    </nav>
+  </header>
+
+  <div class="manual-layout">
+    <aside class="manual-sidebar" aria-label="手册目录">
+      <div class="manual-search">
+        <label for="manual-search-input">搜索手册</label>
+        <input id="manual-search-input" type="search" placeholder="输入 BOP、TAVS、图层、结果..." autocomplete="off">
+      </div>
+      <nav class="manual-toc">
+        <a href="#overview">1. 总览</a>
+        <a href="#quick-start">2. 快速开始</a>
+        <a href="#concepts">3. 数据模型</a>
+        <a href="#principles">4. 程序功能原理</a>
+        <a href="#input-files">5. 输入文件</a>
+        <a href="#workflow">6. 推荐工作流</a>
+        <a href="#analysis">7. 分析模块</a>
+        <a href="#viewer">8. 3D 分析视图</a>
+        <a href="#results">9. 结果与图层</a>
+        <a href="#reference">10. 参数参考</a>
+        <a href="#troubleshooting">11. 故障排查</a>
+      </nav>
+      <div class="manual-version">
+        <span>当前手册</span>
+        <strong>Workbench v2.1</strong>
+        <span>适用于本地桌面版</span>
+      </div>
+    </aside>
+
+    <main class="manual-content" id="manual-content">
+      <section class="manual-hero manual-section" id="overview" data-keywords="overview project frame result layer scene viewer workbench">
+        <p class="manual-kicker">User Manual</p>
+        <h1>MD Analysis Workbench 手册</h1>
+        <p class="manual-lead">
+          本手册面向分子动力学后处理任务，说明如何从项目、帧、分析结果到 3D 图层完成结构识别、空位分析、界面标定与场景解释。
+        </p>
+        <div class="manual-hero-grid">
+          <div>
+            <span>核心链路</span>
+            <strong>Project -> Frame -> Analysis Result -> Layer -> Scene Viewer</strong>
+          </div>
+          <div>
+            <span>主要对象</span>
+            <strong>BOP、TAVS、Interface、Selection、3D Viewer</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="manual-section" id="quick-start" data-keywords="quick start create open project dump neighbor output run">
+        <div class="section-heading">
+          <span>2</span>
+          <div>
+            <h2>快速开始</h2>
+            <p>从一个 LAMMPS dump 或项目目录开始，完成一次可视化分析。</p>
+          </div>
+        </div>
+        <ol class="procedure-list">
+          <li>
+            <strong>建立项目</strong>
+            <p>在“项目总览”中选择项目目录、输入 dump 文件或已有输出目录。建议每个模拟体系使用独立项目目录。</p>
+          </li>
+          <li>
+            <strong>扫描帧</strong>
+            <p>使用内部 timestep、文件名或手动帧列表绑定 Frame。多模块复用同一帧选择可避免结果错位。</p>
+          </li>
+          <li>
+            <strong>运行分析</strong>
+            <p>按需要运行 BOP 结构识别、TAVS 空位分析或界面标定。日志保持折叠或次要显示，结果区优先呈现统计与图层。</p>
+          </li>
+          <li>
+            <strong>发送到 3D 图层</strong>
+            <p>在结果区选择“发送结果到 3D 图层”，再进入“3D 分析视图”检查图层树、属性面板与帧时间线。</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="manual-section" id="concepts" data-keywords="concepts data model project frame result manifest layer scene">
+        <div class="section-heading">
+          <span>3</span>
+          <div>
+            <h2>数据模型</h2>
+            <p>手册采用与 LAMMPS/OVITO 类似的参考结构：先定义对象，再解释命令与视图。</p>
+          </div>
+        </div>
+        <div class="concept-grid">
+          <article>
+            <h3>Project</h3>
+            <p>项目保存输入路径、输出目录、运行历史和 result manifest。它是所有分析结果的命名空间。</p>
+          </article>
+          <article>
+            <h3>Frame</h3>
+            <p>帧对应 dump 内部 timestep 或外部文件序列。所有模块应使用同一帧绑定规则。</p>
+          </article>
+          <article>
+            <h3>Analysis Result</h3>
+            <p>分析结果由统计表、图表、结构分类、空位笼或界面标签组成，并可写入统一结果清单。</p>
+          </article>
+          <article>
+            <h3>Layer</h3>
+            <p>图层是 3D 解释单元，包含可见性、颜色、选择状态、过滤规则和属性摘要。</p>
+          </article>
+          <article>
+            <h3>Scene Viewer</h3>
+            <p>场景视图负责渲染当前帧和全部可见图层，是最终解释结果的中心区域。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="manual-section" id="principles" data-keywords="principles technical overview algorithm bop tavs interface viewer manifest frame neighbor">
+        <div class="section-heading">
+          <span>4</span>
+          <div>
+            <h2>程序功能原理</h2>
+            <p>本节只说明程序各功能的基本技术思路，帮助理解数据为什么能从分析结果进入 3D 图层。</p>
+          </div>
+        </div>
+        <div class="principle-grid">
+          <article>
+            <h3>输入检查</h3>
+            <p>程序先识别 dump、Neighbor List、BOPCONTROL 和输出目录的角色，检查路径是否为空、格式是否匹配、是否存在跨模块可复用的结果文件。</p>
+          </article>
+          <article>
+            <h3>帧绑定</h3>
+            <p>每个结果都绑定到一个 Frame。Frame 可来自 dump 内部 timestep、文件名编号或用户手动选择，后续 BOP、TAVS、界面和 3D 视图都复用同一套帧语义。</p>
+          </article>
+          <article>
+            <h3>BOP 结构识别</h3>
+            <p>BOP 根据邻居拓扑计算局域键取向有序参数，再用判据区分 FCC、BCC、HCP、ICO、Liquid/Unknown 等结构类别。</p>
+          </article>
+          <article>
+            <h3>TAVS 空位分析</h3>
+            <p>TAVS 复用邻居关系和结构信息，寻找缺失原子位置附近的局域几何环境，并把空位、空位笼和壳层写成可视化对象。</p>
+          </article>
+          <article>
+            <h3>界面标定</h3>
+            <p>界面模块根据结构类别、空间连通性和法向分布，把原子划分为界面侧、过渡区和体相区域，用于解释晶界或相界。</p>
+          </article>
+          <article>
+            <h3>3D 图层系统</h3>
+            <p>结果清单把统计、分类和几何对象整理成 Layer。Scene Viewer 只关心图层的可见性、颜色、过滤条件和当前帧数据。</p>
+          </article>
+        </div>
+        <div class="principle-flow" aria-label="程序数据流">
+          <span>输入文件</span>
+          <span>帧绑定</span>
+          <span>分析计算</span>
+          <span>结果清单</span>
+          <span>3D 图层</span>
+        </div>
+        <p class="technical-note">
+          技术上，程序把“计算”和“显示”拆开：后端负责生成结构化结果，前端负责读取 result_manifest.json 并映射为图层。这样 BOP、TAVS、Interface 和后续 Selection 功能可以进入同一个结果/图层/场景系统。
+        </p>
+      </section>
+
+      <section class="manual-section" id="input-files" data-keywords="input dump neighbor bopcontrol output lammps file format">
+        <div class="section-heading">
+          <span>5</span>
+          <div>
+            <h2>输入文件</h2>
+            <p>输入检查应先确认文件角色，再进入参数设置。</p>
+          </div>
+        </div>
+        <table class="manual-table">
+          <thead>
+            <tr>
+              <th>文件角色</th>
+              <th>用途</th>
+              <th>常见位置</th>
+              <th>注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LAMMPS dump</td>
+              <td>原子坐标、类型、timestep</td>
+              <td>项目输入目录</td>
+              <td>多帧 dump 建议先扫描 timestep。</td>
+            </tr>
+            <tr>
+              <td>Neighbor List</td>
+              <td>TAVS 和界面标定依赖的邻居关系</td>
+              <td>BOP 输出目录</td>
+              <td>可由 BOP 运行时生成并复用。</td>
+            </tr>
+            <tr>
+              <td>BOPCONTROL</td>
+              <td>BOP 后端控制参数</td>
+              <td>项目根目录或运行目录</td>
+              <td>修改算法参数前应保留旧版本。</td>
+            </tr>
+            <tr>
+              <td>result_manifest.json</td>
+              <td>统一结果清单</td>
+              <td>results/bop、results/tavs、results/interface</td>
+              <td>3D 图层系统优先读取该清单。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="manual-section" id="workflow" data-keywords="workflow run pipeline bop tavs interface frame output">
+        <div class="section-heading">
+          <span>6</span>
+          <div>
+            <h2>推荐工作流</h2>
+            <p>适合日常批处理与单帧解释。</p>
+          </div>
+        </div>
+        <div class="pipeline">
+          <div><strong>1. 输入检查</strong><span>dump / neighbor / output</span></div>
+          <div><strong>2. 帧绑定</strong><span>internal / filename / selected</span></div>
+          <div><strong>3. 分析运行</strong><span>BOP / TAVS / Interface</span></div>
+          <div><strong>4. 结果清单</strong><span>statistics / cages / classes</span></div>
+          <div><strong>5. 3D 图层</strong><span>layer tree / viewer / timeline</span></div>
+        </div>
+      </section>
+
+      <section class="manual-section" id="analysis" data-keywords="analysis bop tavs interface vacancy cage shell selection">
+        <div class="section-heading">
+          <span>7</span>
+          <div>
+            <h2>分析模块</h2>
+            <p>每个模块都应遵循左侧输入与参数、中心结果、底部日志的工作站布局。</p>
+          </div>
+        </div>
+        <div class="module-reference">
+          <article>
+            <h3>BOP 结构识别</h3>
+            <p>计算局域有序参数并区分 FCC、BCC、HCP、Liquid/Unknown 等结构类别。</p>
+            <ul>
+              <li>主要输出：结构比例、每帧统计、可视化分类层。</li>
+              <li>建议操作：先在帧范围上做粗扫，再对关键帧单独检查。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>TAVS 空位分析</h3>
+            <p>基于邻居关系和结构信息识别空位、空位笼、壳层及相关几何属性。</p>
+            <ul>
+              <li>主要输出：vacancy cages、类型统计、空位层。</li>
+              <li>建议操作：复用 BOP 生成的 Neighbor List 和帧选择。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>界面标定</h3>
+            <p>识别结构两侧、界面原子、过渡区域与法向分布，辅助解释晶界或相界。</p>
+            <ul>
+              <li>主要输出：界面类别表、截面预览、法向分布。</li>
+              <li>建议操作：先检查结构 pair 预设，再将界面层发送到 3D 视图。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="manual-section" id="viewer" data-keywords="viewer 3d scene layer tree property display timeline">
+        <div class="section-heading">
+          <span>8</span>
+          <div>
+            <h2>3D 分析视图</h2>
+            <p>3D Viewer 是结果解释中心，不应被日志或设置面板占据视觉主导。</p>
+          </div>
+        </div>
+        <div class="viewer-layout-doc">
+          <div>
+            <h3>左侧：结果 / 图层树</h3>
+            <p>按项目、帧、结果类型组织 BOP、TAVS、Interface 和 Selection 图层。</p>
+          </div>
+          <div>
+            <h3>中心：3D Analysis Viewer</h3>
+            <p>显示当前帧原子、结构相、空位笼、界面层及选中对象。</p>
+          </div>
+          <div>
+            <h3>右侧：属性与显示设置</h3>
+            <p>查看图层统计、颜色、半径、过滤器、选择与导出设置。</p>
+          </div>
+          <div>
+            <h3>底部：Frame Timeline</h3>
+            <p>切换帧、对齐 timestep、检查当前结果是否与帧匹配。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="manual-section" id="results" data-keywords="results manifest json layer mapping export statistics">
+        <div class="section-heading">
+          <span>9</span>
+          <div>
+            <h2>结果与图层</h2>
+            <p>统一结果清单负责把分析输出转成可复用的 3D 图层。</p>
+          </div>
+        </div>
+        <pre class="manual-code"><code>project/
+  results/
+    bop/run_*/
+      result_manifest.json
+      statistics_*
+    tavs/run_*/
+      result_manifest.json
+      cages.json
+    interface/run_*/
+      result_manifest.json
+      interface_classes.json</code></pre>
+        <p>
+          推荐所有新分析结果写入 <code>result_manifest.json</code>，并提供 frame、result_type、layer_type、source_files、created_at 和 summary 字段。
+        </p>
+      </section>
+
+      <section class="manual-section" id="reference" data-keywords="reference parameters frame source render radius threshold color">
+        <div class="section-heading">
+          <span>10</span>
+          <div>
+            <h2>参数参考</h2>
+            <p>常用参数应优先出现在参数面板，高风险调试项折叠显示。</p>
+          </div>
+        </div>
+        <table class="manual-table compact">
+          <thead>
+            <tr>
+              <th>参数</th>
+              <th>作用域</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>frame_source</code></td>
+              <td>全局</td>
+              <td>选择 internal、filename 或 selected 作为帧来源。</td>
+            </tr>
+            <tr>
+              <td><code>render_limit</code></td>
+              <td>3D 视图</td>
+              <td>限制渲染原子数量，避免超大体系阻塞界面。</td>
+            </tr>
+            <tr>
+              <td><code>radius</code></td>
+              <td>3D 视图</td>
+              <td>控制原子或图层对象显示半径。</td>
+            </tr>
+            <tr>
+              <td><code>interface_pair_preset</code></td>
+              <td>界面标定</td>
+              <td>设置结构 pair，例如 FCC/HCP 或其他体系组合。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="manual-section" id="troubleshooting" data-keywords="troubleshooting error log missing frame encoding empty viewer">
+        <div class="section-heading">
+          <span>11</span>
+          <div>
+            <h2>故障排查</h2>
+            <p>优先检查路径、帧绑定和结果清单。</p>
+          </div>
+        </div>
+        <div class="troubleshooting-list">
+          <details open>
+            <summary>3D 视图没有显示结果</summary>
+            <p>确认当前帧存在对应 result manifest，图层树中图层为可见状态，并检查渲染数量限制是否过低。</p>
+          </details>
+          <details>
+            <summary>TAVS 无法找到空位笼</summary>
+            <p>检查 Neighbor List 是否与当前 dump 和帧选择一致；必要时重新运行 BOP 并输出邻居文件。</p>
+          </details>
+          <details>
+            <summary>界面分类结果与预期相反</summary>
+            <p>检查结构 pair 预设、法向方向和切片预览。若 A/B 两侧反向，可在显示设置中调整颜色与筛选。</p>
+          </details>
+          <details>
+            <summary>中文路径或标签显示异常</summary>
+            <p>建议使用 UTF-8 保存项目文档与 result manifest，并保留 <code>ensure_ascii=False</code> 的 JSON 输出策略。</p>
+          </details>
+        </div>
+      </section>
+
+      <p class="manual-no-results" id="manual-no-results" hidden>没有找到匹配章节。请尝试搜索“BOP”“TAVS”“图层”“帧”或“结果”。</p>
+    </main>
+
+    <aside class="manual-page-toc" aria-label="当前页结构">
+      <strong>本页结构</strong>
+      <a href="#quick-start">快速开始</a>
+      <a href="#concepts">数据模型</a>
+      <a href="#principles">功能原理</a>
+      <a href="#analysis">模块说明</a>
+      <a href="#viewer">3D 视图</a>
+      <a href="#troubleshooting">故障排查</a>
+    </aside>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('manual-search-input');
+    const sections = Array.from(document.querySelectorAll('.manual-section'));
+    const noResults = document.getElementById('manual-no-results');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      sections.forEach(section => {
+        const haystack = [
+          section.textContent,
+          section.dataset.keywords || ''
+        ].join(' ').toLowerCase();
+        const visible = !query || haystack.includes(query);
+        section.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      noResults.hidden = visibleCount > 0;
+    });
+  </script>
+</body>
+</html>

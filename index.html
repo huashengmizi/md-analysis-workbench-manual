@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD Analysis Workbench - 分子动力学后处理工作台</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/workbench-ui.css?v=studio-workbench-4">
+  <script src="lib/3Dmol-min.js"></script>
+</head>
+<body data-theme="dark">
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <h1>MD Analysis Workbench</h1>
+      <span>项目工作区 · 统一结果图层 · 3D 联动</span>
+    </div>
+    <div class="header-actions">
+      <span class="header-badge">源码版 v2.1</span>
+      <span class="header-badge accent">结果图层系统</span>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="模块导航"></nav>
+
+  <nav class="sidebar" id="sidebar"></nav>
+
+  <main class="main-content" id="main-content"></main>
+
+  <footer class="status-bar" id="status-bar">
+    <div class="status-dot idle" id="status-indicator"></div>
+    <span id="status-text">新版源码界面已加载</span>
+  </footer>
+</div>
+
+<a class="manual-fab" href="manual.html" target="_blank" rel="noopener noreferrer" aria-label="打开项目手册">
+  <span class="manual-fab-icon" aria-hidden="true">
+    <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 2.25h3.6c.78 0 1.4.62 1.4 1.4v10.1c0-.78-.62-1.4-1.4-1.4H3z"/>
+      <path d="M13 2.25H9.4c-.78 0-1.4.62-1.4 1.4v10.1c0-.78.62-1.4 1.4-1.4H13z"/>
+      <path d="M5 5.25h1.6M9.4 5.25H11M5 7.55h1.6M9.4 7.55H11"/>
+    </svg>
+  </span>
+  <span>项目手册</span>
+</a>
+
+<script src="js/components/chart.js?v=studio-workbench-2"></script>
+<script src="js/components/ui.js?v=studio-workbench-2"></script>
+<script src="js/core/input-manager.js"></script>
+<script src="js/components/file-picker.js"></script>
+<script src="js/visualization/visual-theme.js"></script>
+<script src="js/visualization/scene-store.js"></script>
+<script src="js/visualization/layer-manager.js"></script>
+<script src="js/visualization/result-tree.js"></script>
+<script src="js/visualization/properties-panel.js"></script>
+<script src="js/visualization/frame-controller.js"></script>
+<script src="js/visualization/scene-renderer.js"></script>
+<script src="js/modules/selection.js"></script>
+<script src="js/modules/data.js"></script>
+<script src="js/modules/bop.js?v=studio-workbench-2"></script>
+<script src="js/modules/tavs.js?v=studio-workbench-2"></script>
+<script src="js/modules/interface.js?v=studio-workbench-2"></script>
+<script src="js/modules/workflow.js"></script>
+<script src="js/modules/viz.js"></script>
+<script src="js/modules/settings.js?v=studio-workbench-3"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
