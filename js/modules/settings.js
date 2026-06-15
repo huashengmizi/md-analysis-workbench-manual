@@ -17,7 +17,7 @@ window.SettingsModule = {
             <h2>设置</h2>
           </div>
           <div class="settings-header-actions">
-            <a class="btn settings-manual-link" href="manual.html" target="_blank" rel="noopener noreferrer" aria-label="打开项目手册">项目手册</a>
+            <a class="btn settings-manual-link" href="https://huashengmizi.github.io/md-analysis-workbench-manual/manual.html" target="_blank" rel="noopener noreferrer" aria-label="打开项目手册">项目手册</a>
             <button class="btn" id="btn_reset_defaults" type="button">重新加载默认参数</button>
           </div>
         </header>
